@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %> Converter</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="shortcut icon" href="/img/favicon.ico" type="image/x-icon">
+  </head>
+  <body>
+    <header>Unit Converter</header>
+    <nav>
+      <a href="/length" class="<%= title === 'Length' ? 'chosen' : '' %>">Length</a>
+      <a href="/weight" class="<%= title === 'Weight' ? 'chosen' : '' %>" >Weight</a>
+      <a href="/temperature" class="<%= title === 'Temperature' ? 'chosen': '' %>">Temperature</a>
+    </nav>
+    <form method="POST">
+      <label for="value">Enter the <%= title.toLowerCase() %> to convert</label>
+      <input type="text" id="value" name="value" />
+
+      <label for="fromUnit">Unit to convert from</label>
+      <select id="fromUnit"  name="fromUnit">
+        <% for( let i = 0; i < units.length; i++ ) { %>
+        <option value="<%= units[i] %>"><%= units[i][0].toUpperCase() + units[i].slice(1) %></option>
+        <% } %>
+      </select>
+
+      <label for="toUnit">Unit to convert to</label>
+      <select id="toUnit" name="toUnit">
+        <% for( let i = 0; i < units.length; i++ ) { %>
+        <option value="<%= units[i] %>" <%= i === 1 ? 'selected' : '' %>>
+            <%= units[i][0].toUpperCase() + units[i].slice(1) %>
+        </option>
+        <% } %>
+      </select>
+
+      <button type="submit" id="submit-btn">Convert</button>
+    </form>
+
+    <script>
+        const submitBtn = document.getElementById('submit-btn');
+        const valueInput = document.getElementById('value');
+        submitBtn.addEventListener('click', (event) => {
+            const fromValue = valueInput.value.trim();
+            if (fromValue === "" || isNaN(parseFloat(fromValue))) {
+                alert('Please enter a valid number')
+                event.preventDefault();
+            }
+        })
+    </script>
+  </body>
+</html>

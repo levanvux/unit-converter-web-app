@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %> Converter</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="shortcut icon" href="/img/favicon.ico" type="image/x-icon" />
+  </head>
+  <body>
+    <header>Unit Converter</header>
+    <nav>
+      <a href="/length" class="<%= title === 'Length' ? 'chosen' : '' %>"
+        >Length</a
+      >
+      <a href="/weight" class="<%= title === 'Weight' ? 'chosen' : '' %>"
+        >Weight</a
+      >
+      <a
+        href="/temperature"
+        class="<%= title === 'Temperature' ? 'chosen': '' %>"
+        >Temperature</a
+      >
+    </nav>
+    <main>
+      <p>Result of your calculation</p>
+      <h2><%= fromValue %><%= fromUnit %> = <%= toValue %><%= toUnit %></h2>
+      <button onclick="window.location.href='/<%= route %>'">Reset</button>
+    </main>
+  </body>
+</html>

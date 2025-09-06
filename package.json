@@ -1,0 +1,30 @@
+{
+  "name": "unit-converter-web-app",
+  "version": "1.0.0",
+  "description": "Unit Converter with Node.js | Challenge from roadmap.sh",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start:dev": "node --watch index.js",
+    "start": "node index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/levanvux/unit-converter-web-app.git"
+  },
+  "keywords": [
+    "web-app"
+  ],
+  "author": "levanvux",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/levanvux/unit-converter-web-app/issues"
+  },
+  "homepage": "https://github.com/levanvux/unit-converter-web-app#readme",
+  "dependencies": {
+    "dotenv": "^17.2.2",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0"
+  },
+  "type": "module"
+}
